@@ -1,3 +1,41 @@
+# Current development checkpoint — 29 November 2026 (Case 001 timeline clarity and Android device-test readiness)
+
+## Make the tutorial's four-event puzzle unambiguous
+
+The Case 001 evidence includes contextual timestamps in the maintenance ticket and porter addendum as well as the four selectable timeline cards. The old instruction said to arrange the "verified events" without explicitly limiting the puzzle to the four cards, which could make a careful player wonder whether every timestamp inside the evidence belonged in the sequence.
+
+The timeline subtitle now says: "Place these four event cards in time order, earliest first. Other timestamps in the evidence provide context."
+
+The browser smoke asserts that exact instruction on the restored timeline screen. This is a clarity-only change: the four cards, answer order, evidence, story, scoring and save rules are unchanged.
+
+Commits:
+- [98ceada — Clarify the four-event Case 001 timeline instructions](https://github.com/appmaking30-cpu/CaseZero/commit/98ceada33b53660944ae0aa75314b26d978c8417).
+- [591a12c — Assert clear Case 001 timeline instructions in browser walkthrough](https://github.com/appmaking30-cpu/CaseZero/commit/591a12cf9dd3319e6de8096f60601eb0f21d9bbf).
+
+A rollback branch was created before the application/test changes: [casezero-safety-checkpoint-2026-11-29-timeline-instructions](https://github.com/appmaking30-cpu/CaseZero/tree/casezero-safety-checkpoint-2026-11-29-timeline-instructions).
+
+## Android device-test checklist
+
+Added [CASEZERO_ANDROID_DEVICE_TEST.md](https://github.com/appmaking30-cpu/CaseZero/blob/casezero-development/CASEZERO_ANDROID_DEVICE_TEST.md) with an exact-build recording sheet and a physical-phone checklist for Case 001: briefing, five clues, three required witness responses, four-card timeline, optional hint, correction of a wrong sequence, field notebook, deduction retry, final review, cold restart, touch targets and TalkBack.
+
+## Verification status at this checkpoint
+
+The new changes triggered:
+- [Workspace checks — run 46262204474](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46262204474). Dependency installation, TypeScript and the full unit-test step have passed. Expo web export was still running at the last check; browser smoke and screenshot upload are pending.
+- [Android standalone APK — run 46262204440](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46262204440). Dependency installation, TypeScript, the full unit-test step, Android SDK setup and native project generation have passed. Gradle release assembly was still running at the last check; payload verification and APK artifact upload are pending.
+- The preceding complete verification for commit `12294622b5865c8c14fedc46ab6cbb5e82bdec0a` passed: [workspace run 46145829089](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46145829089) and [Android run 46145829032](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46145829032). Its APK artifact [15264636158](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46145829032/artifacts/15264636158) is 47,705,699 bytes and expires 28 December 2026.
+
+The successful previous APK predates the timeline-instruction text change. Do not call it the latest revision. No fresh APK for `591a12c` is confirmed at this checkpoint. Browser/CI results do not replace physical Android installation, process-death save testing or TalkBack verification.
+
+## Preservation and workflow
+
+- Original Replit workspace remains the untouched reference: [BothHauntingProjects](https://replit.com/@appmaking30/BothHauntingProjects).
+- Original ZIP remains on `replit-original-backup-2026-10-31`: [BothHauntingProjects.zip](https://github.com/appmaking30-cpu/CaseZero/blob/replit-original-backup-2026-10-31/BothHauntingProjects.zip), 7,167,701 bytes, blob SHA `9cb98e778d2a3e3dde6b3d0fbb4d2c6381591bd7`.
+- Canonical application remains the existing Expo Router / React Native / TypeScript project at `original-projects/BothHauntingProjects/artifacts/casezero`; development remains on `casezero-development`. No restart or template replacement.
+- Continue using standard public-repository GitHub Actions runners for TypeScript, unit tests, browser checks and standalone APK assembly. No paid Replit Agent, EAS build, API or hosting was used.
+
+---
+
 # Current development checkpoint — 28 November 2026 (Case 001 cold-start save/resume coverage)
 
 ## Exercise every major tutorial checkpoint across a full app reload
