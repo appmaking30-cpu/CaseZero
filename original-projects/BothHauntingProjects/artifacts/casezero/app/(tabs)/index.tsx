@@ -2229,7 +2229,7 @@ export default function HomeScreen() {
 
         {phase === 'timeline' && (
           <>
-            <InvestigationBanner eyebrow="TIMELINE ANALYSIS · FILE 001" title="Rebuild the final hour." subtitle="Arrange the verified events from earliest to latest. The timestamps are evidence too." step="04 / RECONSTRUCTION" progress={`${timelineOrder.length} OF 4 EVENTS PLACED`} />
+            <InvestigationBanner eyebrow="TIMELINE ANALYSIS · FILE 001" title="Rebuild the final hour." subtitle="Place these four event cards in time order, earliest first. Other timestamps in the evidence provide context." step="04 / RECONSTRUCTION" progress={`${timelineOrder.length} OF 4 EVENTS PLACED`} />
             <View style={[styles.card, cardStyle]}>
               <SectionLabel colors={colors}>Your sequence</SectionLabel>
               {timelineOrder.length === 0 ? (
