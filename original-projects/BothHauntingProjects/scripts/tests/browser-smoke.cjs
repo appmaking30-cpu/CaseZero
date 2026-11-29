@@ -164,6 +164,7 @@ const { chromium } = require('/tmp/casezero-browser/node_modules/playwright');
     await page.reload({ waitUntil: 'networkidle' });
     const timelineProgress = page.getByText('0 OF 4 EVENTS PLACED', { exact: true });
     await timelineProgress.waitFor();
+    await page.getByText('Place these four event cards in time order, earliest first. Other timestamps in the evidence provide context.', { exact: true }).waitFor();
     assert.equal(await timelineProgress.getAttribute('aria-live'), 'polite',
       'timeline placement progress should be announced to assistive technology');
     await page.getByRole('button', { name: 'Select timeline event at 21:09: Miles signs out the service key' }).waitFor();
