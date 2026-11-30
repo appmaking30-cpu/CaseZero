@@ -325,14 +325,17 @@ test('the case review separates truth, proof and outcome', () => {
   assert.ok(CASE_001.outcome.length > 40);
 });
 
-test('the protective motive is supported by a dated, signed record', () => {
+test('the protective motive is supported by independent records without giving away the answer', () => {
   const leakClue = CASE_001.clues.find((clue) => clue.id === 'leak');
   assert.ok(leakClue);
   assert.match(leakClue.detail, /21:05/);
-  assert.match(leakClue.detail, /21:13/);
+  assert.match(leakClue.detail, /porter addendum at 21:13/);
+  assert.match(leakClue.detail, /Upper shelf cleared before repair/);
   assert.ok(leakClue.detail.includes('M.R.'));
-  assert.match(leakClue.detail, /keep it dry/i);
+  assert.doesNotMatch(leakClue.detail, /blue envelope|keep it dry|protect/i);
   assert.match(CASE_001.proof, /maintenance ticket/i);
+  assert.match(CASE_001.proof, /cart-wheel mark/i);
+  assert.match(CASE_001.proof, /intact seal/i);
 });
 
 

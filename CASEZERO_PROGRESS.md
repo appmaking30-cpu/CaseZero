@@ -1,3 +1,32 @@
+# Current development checkpoint — 30 November 2026 (Case 001 evidence fairness)
+
+## Remove the answer from the opening evidence while preserving a fair proof chain
+
+A focused content audit found that the original 21:13 porter addendum quoted the exact conclusion: it named the blue envelope, said it was moved to the luggage-office shelf, and stated the protective motive. That made the tutorial's deduction too close to reading the answer from one clue.
+
+The clue now records only: “Upper shelf cleared before repair”, signed M.R. It still supplies the dated maintenance context and the signed action, but does not identify the item or state the motive. The player must connect it with the service-key register, cart-wheel trace, Jo's 21:12 report, Nia's observation of the damp parcel, the 21:18 inventory slip and the intact seal. The review proof text now explains that combined chain and distinguishes the addendum's limited wording from the conclusion.
+
+The suspect and motive choices, correct answer, four-event timeline, save format and scoring are unchanged. This is a content-fairness correction, not a new mechanic.
+
+Source/test commit is being verified by the new GitHub Actions runs; do not call this revision tested until those runs finish.
+
+## Verified baseline immediately before this change
+
+- [Workspace run 46262204474](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46262204474) completed successfully for commit `591a12cf9dd3319e6de8096f60601eb0f21d9bbf`: TypeScript, 323 unit tests (323 pass, zero fail), Expo web export, Chromium setup, complete mobile browser smoke and screenshot upload all passed. Preview artifact [15311175416](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46262204474/artifacts/15311175416), 3,199,318 bytes, SHA-256 `a08541c1a39b846ec9e0531f41b07251e60fbe0a4bd6e2e0307596ed2a86b91f`.
+- [Android APK run 46262204440](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46262204440) completed successfully for the same commit. Gradle release assembly, manifest/bundle/ARM64 payload checks and artifact upload all passed. APK artifact [15310693540](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46262204440/artifacts/15310693540), 47,705,636 bytes, SHA-256 `745f3bf237dc10c9161a5a243a4249638b7b2e4eeafefaf826a4b379dee634a4`, expires 29 December 2026.
+- The 29 November checkpoint document was written while those runs were still active; the actual completed results above supersede that interim status.
+- Successful browser and APK workflows still do not establish physical Android installation, native process-death persistence or TalkBack behavior. Those device checks remain outstanding.
+
+## Preservation and workflow
+
+- Original Replit workspace remains the untouched reference: [BothHauntingProjects](https://replit.com/@appmaking30/BothHauntingProjects).
+- Original source ZIP remains preserved on `replit-original-backup-2026-10-31`: [BothHauntingProjects.zip](https://github.com/appmaking30-cpu/CaseZero/blob/replit-original-backup-2026-10-31/BothHauntingProjects.zip), 7,167,701 bytes, blob SHA `9cb98e778d2a3e3dde6b3d0fbb4d2c6381591bd7`.
+- Canonical app remains the existing Expo Router / React Native / TypeScript project at `original-projects/BothHauntingProjects/artifacts/casezero`; development remains on `casezero-development`. No restart or template replacement.
+- Continue standard public-repository GitHub Actions checks and APK builds. No paid Replit Agent, EAS build, API or hosting was used.
+- Physical Android installation, complete Case 001 phone playthrough and TalkBack verification remain release gates.
+
+---
+
 # Current development checkpoint — 29 November 2026 (Case 001 timeline clarity and Android device-test readiness)
 
 ## Make the tutorial's four-event puzzle unambiguous
