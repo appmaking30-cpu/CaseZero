@@ -832,6 +832,17 @@ test('Case 001 deduction answer keys reference selectable suspect and motive rec
     motiveIds.includes(CASE_001.correctMotive),
     'The correct motive must exist among the choices shown to the player',
   );
+
+  for (const suspect of CASE_001.suspects) {
+    assert.ok(suspect.name.trim(), `Suspect ${suspect.id} needs a display name`);
+    assert.ok(suspect.role.trim(), `Suspect ${suspect.id} needs a role`);
+    assert.ok(suspect.note.trim(), `Suspect ${suspect.id} needs an explanatory note`);
+  }
+
+  for (const motive of CASE_001.motives) {
+    assert.ok(motive.label.trim(), `Motive ${motive.id} needs a selectable label`);
+    assert.ok(motive.note.trim(), `Motive ${motive.id} needs an explanatory note`);
+  }
 });
 
 test('Case 001 witness questions have unique keys and complete player-facing text', () => {
@@ -846,56 +857,12 @@ test('Case 001 witness questions have unique keys and complete player-facing tex
   for (const witness of CASE_001.witnesses) {
     assert.ok(witness.name.trim(), `Witness ${witness.id} needs a display name`);
     assert.ok(witness.role.trim(), `Witness ${witness.id} needs a role`);
+    assert.ok(witness.questions.length > 0, `Witness ${witness.id} needs at least one question`);
 
     for (const question of witness.questions) {
       assert.ok(question.id.trim(), `Witness ${witness.id} has a question without an ID`);
       assert.ok(question.prompt.trim(), `Question ${witness.id}:${question.id} needs a prompt`);
       assert.ok(question.reply.trim(), `Question ${witness.id}:${question.id} needs a reply`);
-    }
-  }
-});
-
-test('Case 001 selectable suspects, motives and interview records stay internally consistent', () => {
-  const suspectIds = CASE_001.suspects.map((suspect) => suspect.id);
-  const motiveIds = CASE_001.motives.map((motive) => motive.id);
-  const witnessIds = CASE_001.witnesses.map((witness) => witness.id);
-  const questionKeys = CASE_001.witnesses.flatMap((witness) =>
-    witness.questions.map((question) => `${witness.id}:${question.id}`),
-  );
-
-  assert.equal(new Set(suspectIds).size, suspectIds.length, 'suspect IDs must be unique');
-  assert.equal(new Set(motiveIds).size, motiveIds.length, 'motive IDs must be unique');
-  assert.equal(new Set(witnessIds).size, witnessIds.length, 'witness IDs must be unique');
-  assert.equal(new Set(questionKeys).size, questionKeys.length, 'composite interview question keys must be unique');
-
-  assert.ok(
-    CASE_001.suspects.some((suspect) => suspect.id === CASE_001.correctSuspect),
-    'the correct suspect must exist as a selectable suspect',
-  );
-  assert.ok(
-    CASE_001.motives.some((motive) => motive.id === CASE_001.correctMotive),
-    'the correct motive must exist as a selectable motive',
-  );
-
-  for (const suspect of CASE_001.suspects) {
-    assert.ok(suspect.name.trim(), `suspect ${suspect.id} needs a player-facing name`);
-    assert.ok(suspect.role.trim(), `suspect ${suspect.id} needs a role`);
-    assert.ok(suspect.note.trim(), `suspect ${suspect.id} needs an explanatory note`);
-  }
-
-  for (const motive of CASE_001.motives) {
-    assert.ok(motive.label.trim(), `motive ${motive.id} needs a selectable label`);
-    assert.ok(motive.note.trim(), `motive ${motive.id} needs an explanatory note`);
-  }
-
-  for (const witness of CASE_001.witnesses) {
-    assert.ok(witness.name.trim(), `witness ${witness.id} needs a name`);
-    assert.ok(witness.role.trim(), `witness ${witness.id} needs a role`);
-    assert.ok(witness.questions.length > 0, `witness ${witness.id} needs at least one question`);
-    for (const question of witness.questions) {
-      assert.ok(question.id.trim(), `witness ${witness.id} has a question without an ID`);
-      assert.ok(question.prompt.trim(), `question ${witness.id}:${question.id} needs a prompt`);
-      assert.ok(question.reply.trim(), `question ${witness.id}:${question.id} needs a response`);
     }
   }
 });
