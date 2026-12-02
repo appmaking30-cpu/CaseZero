@@ -66,6 +66,49 @@ test('a successful local-save write confirms the exact key and value', async () 
   assert.equal(values.get('case001'), '{"phase":"deduction"}');
 });
 
+test('overlapping writes to one save key finish in invocation order', async () => {
+  const values = new Map<string, string>();
+  let releaseOlderWrite!: () => void;
+  let signalOlderWriteStarted!: () => void;
+  const olderWriteGate = new Promise<void>((resolve) => { releaseOlderWrite = resolve; });
+  const olderWriteStarted = new Promise<void>((resolve) => { signalOlderWriteStarted = resolve; });
+  const storage = {
+    setItem: async (key: string, value: string) => {
+      if (value === 'older snapshot') {
+        signalOlderWriteStarted();
+        await olderWriteGate;
+      }
+      values.set(key, value);
+    },
+  };
+
+  const olderWrite = writeStorageItemSafely(storage, 'case001', 'older snapshot');
+  await olderWriteStarted;
+  const newerWrite = writeStorageItemSafely(storage, 'case001', 'newer snapshot');
+  releaseOlderWrite();
+
+  assert.deepEqual(await Promise.all([olderWrite, newerWrite]), [true, true]);
+  assert.equal(values.get('case001'), 'newer snapshot');
+});
+
+test('a failed queued save does not prevent the next checkpoint from being written', async () => {
+  const values = new Map<string, string>();
+  let shouldFail = true;
+  const storage = {
+    setItem: async (key: string, value: string) => {
+      if (shouldFail) {
+        shouldFail = false;
+        throw new Error('simulated first-write failure');
+      }
+      values.set(key, value);
+    },
+  };
+
+  assert.equal(await writeStorageItemSafely(storage, 'case001', 'failed snapshot'), false);
+  assert.equal(await writeStorageItemSafely(storage, 'case001', 'recovered snapshot'), true);
+  assert.equal(values.get('case001'), 'recovered snapshot');
+});
+
 
 test('a missing save key is valid before the first save', () => {
   assert.equal(isValidStoredJsonRecord(null, ['cluesFound', 'askedQuestions']), true);

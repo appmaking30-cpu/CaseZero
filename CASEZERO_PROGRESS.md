@@ -1,3 +1,21 @@
+# Current development checkpoint — 2 December 2026 (ordered local-save writes)
+
+## Prevent overlapping save writes from restoring an older checkpoint
+
+The CaseZero screen writes progress after state changes. Those writes are asynchronous, so rapid interactions can create overlapping writes for the same save key. The storage helper now serializes writes per storage instance and key. This preserves the order in which the app requested checkpoints, while allowing unrelated keys to save independently. A failed earlier write does not block the next save attempt.
+
+Added regression coverage for:
+- A delayed older write followed by a newer checkpoint; the newer value must remain stored.
+- A failed write followed by a successful retry; the queue must recover.
+
+This is a storage reliability change, not a new gameplay feature. It does not claim to prove Android process-death behavior; physical-device testing remains required.
+
+A safety branch was created before the change: [casezero-safety-checkpoint-2026-12-02-serialized-saves](https://github.com/appmaking30-cpu/CaseZero/tree/casezero-safety-checkpoint-2026-12-02-serialized-saves).
+
+The original Replit workspace and original ZIP remain untouched. Development stays on the existing Expo Router / React Native / TypeScript application. Verification will be reported only after the new GitHub Actions runs finish.
+
+---
+
 # Current development checkpoint — 30 November 2026 (Case 001 evidence fairness)
 
 ## Remove the answer from the opening evidence while preserving a fair proof chain
