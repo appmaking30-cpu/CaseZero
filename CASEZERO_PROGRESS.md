@@ -1,3 +1,22 @@
+# Verified release-candidate checkpoint — 4 December 2026
+
+## Latest confirmed CI baseline: serialized local-save writes
+
+The existing application revision `40a521f4e378f65e133dd865a93782b324191602` has completed both automated workflows:
+
+- [Workspace run 46881316035](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46881316035): TypeScript, unit tests, Expo web export, Chromium setup, complete mobile browser walkthrough and screenshot upload passed.
+- [Android run 46881316345](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46881316345): Android native generation, Gradle release assembly, APK payload checks and artifact upload passed.
+- Standalone APK artifact [15604302413](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46881316345/artifacts/15604302413), 47,705,919 bytes; SHA-256 `0cb713a31242ded4825dace1078ae013512d08c5f5be442e06676c96caa4ad68`. Artifact expiration is 1 January 2027.
+- Browser preview artifact [15604025397](https://github.com/appmaking30-cpu/CaseZero/actions/runs/46881316035/artifacts/15604025397), 3,200,487 bytes; expires 2 March 2027.
+
+The runtime change in this revision serializes asynchronous writes per storage instance and key, preventing an older delayed checkpoint from overwriting a newer one. Regression coverage also checks that a failed write does not block a subsequent retry. This establishes the tested helper behavior; it does **not** establish Android process-death durability or successful physical-device restoration.
+
+## Release gate still open
+
+The Android artifact is built and its expected package payload was verified by CI. Physical installation and a complete Case 001 playthrough on an actual Android device remain outstanding, as do device checks for TalkBack, touch interactions, landscape layout and cold-restart recovery. Do not describe Case 001 as physically Android-tested or release-ready until those checks are recorded in [CASEZERO_ANDROID_DEVICE_TEST.md](CASEZERO_ANDROID_DEVICE_TEST.md).
+
+Cases 007–040 still have navigation/save-restore smoke coverage rather than full individual investigation playthroughs. The campaign's 66 numbered cases are not the planned 1,000+ finished mysteries. Cloud sync, automatic push notifications, production backend, production signing, Play Store publishing and monetization remain future work.
+
 # Current development checkpoint — 2 December 2026 (ordered local-save writes)
 
 ## Prevent overlapping save writes from restoring an older checkpoint
