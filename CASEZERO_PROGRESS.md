@@ -1209,3 +1209,37 @@ Rollback checkpoint before this work: `casezero-safety-checkpoint-2026-11-19-cas
 - The development branch includes the full original backup history and is 792 commits ahead, zero behind at this code checkpoint.
 - The app remains the existing Expo Router / React Native / TypeScript project; no restart or template replacement.
 - The existing public-repository GitHub Actions workflows are used for free typecheck, tests, browser checks and APK assembly. No paid EAS build, Replit Agent allowance, paid API, paid hosting or monetization was used.
+
+
+# Current audit — 6 December 2026
+
+## Revalidated source preservation and verification boundary
+
+This audit was performed against the existing `casezero-development` branch and the canonical Expo app under `original-projects/BothHauntingProjects/artifacts/casezero/`. No application runtime code was changed in this audit.
+
+- The original Replit workspace remains the reference copy: https://replit.com/@appmaking30/BothHauntingProjects.
+- The original `BothHauntingProjects.zip` remains on `replit-original-backup-2026-10-31`; the preserved archive is 7,167,701 bytes with blob SHA `9cb98e778d2a3e3dde6b3d0fbb4d2c6381591bd7`.
+- The development branch remains 843 commits ahead and 0 behind that backup branch at the time of this audit.
+- The canonical app remains Expo Router / React Native / TypeScript with AsyncStorage. The existing standalone APK and browser workflows use standard `ubuntu-24.04` GitHub-hosted runners; no Replit Agent, EAS, paid API or paid hosting is required by this workflow.
+
+## Source-level implementation inventory
+
+The current README and source tree describe a 66-case campaign: Case 001 has the dedicated tutorial investigation flow; Cases 002–003 are integrated into the Bureau flow; Cases 004–066 have dedicated React Native case-screen components. The source also contains the evidence archive/cross-case carryover, seven date-rotating Daily Bulletin mysteries, and a Bureau team with three specialists, assignments, XP/ranks and evidence-gated insights.
+
+These are source implementation claims, not proof that every case has been individually played. Existing automated coverage is materially uneven: Cases 001–006 and 041–066 have full browser walkthrough coverage, while Cases 007–040 have navigation/save-restore smoke coverage rather than full individual investigation walkthroughs.
+
+## Revalidated CI baseline and limits
+
+The GitHub commit-workflow lookup for runtime revision `40a521f4e378f65e133dd865a93782b324191602` returned both workflows completed successfully: Original CaseZero workspace checks and CaseZero Android standalone APK. The corresponding APK artifact is recorded above in the 4 December checkpoint.
+
+This does not prove a later application revision was built, that the APK was installed on a physical Android device, or that Android process-death recovery/TalkBack/landscape touch behavior passed. The device checklist remains the required evidence record. No physical-device result is recorded by this audit.
+
+## Next work — preserve scope and avoid false completion
+
+1. Obtain a fresh workflow run for the current development head before treating any source revision as verified.
+2. Run the existing Case 001 device checklist on a real Android device and record the exact APK commit, model, OS version and outcome.
+3. Fix only reproducible device issues, each with a regression test.
+4. Expand full browser walkthroughs for Cases 007–040; do not count navigation smoke tests as full playability.
+5. Only after those gates, deepen connected-case and Missing Detective content, HQ/team progression and the Daily Bulletin. Keep monetization deferred.
+
+A rollback branch was created before this audit's documentation update: `casezero-safety-checkpoint-2026-12-06-audit`. This checkpoint contains the pre-audit development head. This audit makes no claim of a new gameplay feature or physical Android validation.
