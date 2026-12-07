@@ -31,7 +31,7 @@ test('Case 001 tutorial timeline remains a four-card chronological puzzle', () =
   const minutes = CASE_001.correctTimelineOrder.map((id) => {
     const event = byId.get(id);
     assert.ok(event, `Missing timeline card: ${id}`);
-    const match = /^(\\d{2}):(\\d{2})$/.exec(event.time);
+    const match = /^(\d{2}):(\d{2})$/.exec(event.time);
     assert.ok(match, `Invalid event time: ${event.time}`);
     return Number(match[1]) * 60 + Number(match[2]);
   });
