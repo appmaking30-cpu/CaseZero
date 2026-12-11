@@ -1243,3 +1243,29 @@ This does not prove a later application revision was built, that the APK was ins
 5. Only after those gates, deepen connected-case and Missing Detective content, HQ/team progression and the Daily Bulletin. Keep monetization deferred.
 
 A rollback branch was created before this audit's documentation update: `casezero-safety-checkpoint-2026-12-06-audit`. This checkpoint contains the pre-audit development head. This audit makes no claim of a new gameplay feature or physical Android validation.
+
+
+# Current audit — 11 December 2026
+
+## Branch and verification recheck
+
+The active `casezero-development` branch currently points to `69a2628411e81f78be0c50039bdfafd490bed7ed` (8 December 2026 documentation commit). Its parent is `79f35ca54c2a7fd7e08520ac3f720509e75775e0`, the Case 001 fairness-test correction. No later application-code commit was present at this audit.
+
+The latest confirmed complete workflows remain tied to `79f35ca`:
+- Workspace run [47824396843](https://github.com/appmaking30-cpu/CaseZero/actions/runs/47824396843) completed successfully.
+- Android APK run [47824396905](https://github.com/appmaking30-cpu/CaseZero/actions/runs/47824396905) completed successfully and uploaded artifact [16062567944](https://github.com/appmaking30-cpu/CaseZero/actions/runs/47824396905/artifacts/16062567944), 47,705,913 bytes, SHA-256 `be9a5b8068feec7dd26d6321e28b8862d808cad7aa45d15243c84552c04af673`. At this audit the artifact is listed as unexpired, with expiry 6 January 2027.
+- Browser preview artifact [16060868794](https://github.com/appmaking30-cpu/CaseZero/actions/runs/47824396843/artifacts/16060868794) remains listed, 3,200,487 bytes, SHA-256 `5a07af5b5c2470c0192ecf2b77645ebfd94c4344b4d5ce7728dcdcd72ab56614`.
+
+No workflow run was associated with the 8 December documentation-only head `69a2628`; therefore `79f35ca` is the latest fully verified application revision, not `69a2628` by assumption.
+
+## Preservation and implementation boundary
+
+The README still identifies the canonical existing Expo Router / React Native / TypeScript app at `original-projects/BothHauntingProjects/artifacts/casezero/`, the untouched Replit workspace, and the original ZIP backup. The original archive is recorded as 7,167,701 bytes with blob SHA `9cb98e778d2a3e3dde6b3d0fbb4d2c6381591bd7`. GitHub changes do not automatically sync back to Replit.
+
+The source inventory remains 66 numbered campaign cases, evidence archive/carryover, seven date-rotating daily mysteries, and a three-specialist Bureau team. Automated browser coverage remains uneven: Cases 001–006 and 041–066 have full walkthroughs; Cases 007–040 have navigation/save-restore smoke coverage only. These source and browser claims do not establish physical Android playability.
+
+## Outstanding release gates
+
+Physical installation and a complete Case 001 playthrough on an actual Android device remain unverified, including cold process restart, touch behavior, landscape and TalkBack. Cases 007–040 still need full individual investigation walkthroughs. The 1,000+ case target, production backend/cloud sync, automatic push notifications, production signing/Play Store publishing and monetization remain future work.
+
+A safety branch was created before this audit update: `casezero-safety-checkpoint-2026-12-11-audit`, from the prior development head `69a2628411e81f78be0c50039bdfafd490bed7ed`. This audit makes no gameplay-code change and claims no new feature or device test.
