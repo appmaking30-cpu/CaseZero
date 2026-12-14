@@ -283,6 +283,33 @@ test('Case 001 save sanitizer rejects forged solved timelines and conclusions', 
   assert.equal(wrongConclusion.caseCompleted, false);
 });
 
+test('Case 001 save sanitizer rejects duplicate timeline events without losing valid evidence progress', () => {
+  const allClues = CASE_001.clues.map((clue) => clue.id);
+  const oneQuestionPerWitness = CASE_001.witnesses.map(
+    (witness) => `${witness.id}:${witness.questions[0].id}`,
+  );
+
+  const restored = sanitizeCase001SavedProgress({
+    cluesFound: [...allClues, allClues[0]],
+    askedQuestions: [...oneQuestionPerWitness, oneQuestionPerWitness[0]],
+    timelineOrder: ['key', 'cart', 'cart', 'receipt', 'inventory'],
+    timelineSolved: true,
+    timelineAttempts: 2,
+    selectedSuspect: 'miles',
+    selectedMotive: 'protect',
+    caseCompleted: true,
+  });
+
+  assert.deepEqual(restored.cluesFound, allClues, 'Duplicate evidence IDs must not inflate progress');
+  assert.deepEqual(restored.askedQuestions, oneQuestionPerWitness, 'Duplicate interview keys must not inflate progress');
+  assert.deepEqual(restored.timelineOrder, [], 'A duplicated event must invalidate the entire saved sequence');
+  assert.equal(restored.timelineSolved, false);
+  assert.equal(restored.selectedSuspect, null);
+  assert.equal(restored.selectedMotive, null);
+  assert.equal(restored.caseCompleted, false);
+  assert.equal(restored.timelineAttempts, 2, 'A legitimate retry count should survive the invalid sequence');
+});
+
 test('Case 001 save sanitizer accepts a genuinely completed tutorial save', () => {
   const restored = sanitizeCase001SavedProgress({
     cluesFound: CASE_001.clues.map((clue) => clue.id),
