@@ -1,6 +1,6 @@
-# Verified release-candidate checkpoint — 4 December 2026
+# CaseZero progress and verification history
 
-## Latest confirmed CI baseline: serialized local-save writes
+## Historical verified baseline — 4 December 2026 (serialized local-save writes)
 
 The existing application revision `40a521f4e378f65e133dd865a93782b324191602` has completed both automated workflows:
 
@@ -1311,3 +1311,35 @@ Current documented inventory is 66 campaign cases, evidence archive/carryover, s
 3. Expand complete walkthrough coverage for Cases 007–040.
 4. Continue connected-case and Missing Detective quality, HQ/team progression and Daily Bulletin after the tutorial release gate.
 5. Keep the existing app, lockfile and free standard GitHub Actions workflow; no Replit Agent, paid EAS, paid API, paid hosting or monetization was used for this audit.
+
+
+# Current audit — 17 December 2026
+
+## Latest verified application revision
+
+The latest confirmed gameplay/source revision remains `25144722e956995a1290dc299bd441a60ecf7762` (14 December 2026). The current development branch also contains the later documentation-only audit commit `8ce21542fa36b40874a0cc6b061e8e0b2e12adfa`; that documentation commit is not a new application build.
+
+The 14 December application revision has two successful workflows for the exact same source SHA:
+
+- [Workspace checks run 49284872615](https://github.com/appmaking30-cpu/CaseZero/actions/runs/49284872615): locked dependency install, TypeScript, full unit-test suite, Expo web export, Chromium, browser smoke and screenshot upload all succeeded.
+- [Android standalone APK run 49284872696](https://github.com/appmaking30-cpu/CaseZero/actions/runs/49284872696): locked dependency install, TypeScript, unit tests, Android SDK setup, native generation, Gradle release APK assembly, payload verification and upload all succeeded.
+- APK artifact [16752935180](https://github.com/appmaking30-cpu/CaseZero/actions/runs/49284872696/artifacts/16752935180): 47,705,913 bytes; SHA-256 `ab5afb025e502ebbdaa3394ad535ec97ef6206e8eab9f641cc580bbf9506e5d6`; created 14 December 2026 and expires 13 January 2027.
+- Browser preview artifact [16750846847](https://github.com/appmaking30-cpu/CaseZero/actions/runs/49284872615/artifacts/16750846847).
+
+The application change adds regression coverage proving that duplicated Case 001 timeline IDs invalidate the saved sequence, while valid evidence/interview progress and the legitimate retry count are retained. The sanitizer also prevents a forged solved/completed state from bypassing the exact timeline and deduction requirements. This is a save-integrity test improvement, not a new player-facing feature.
+
+## Current implementation and playability boundary
+
+The canonical app remains `original-projects/BothHauntingProjects/artifacts/casezero/`, using the existing Expo Router / React Native / TypeScript stack. The original Replit workspace remains a separate reference copy; GitHub commits do not automatically sync to Replit. The original ZIP remains on `replit-original-backup-2026-10-31`, recorded at 7,167,701 bytes with Git blob SHA `9cb98e778d2a3e3dde6b3d0fbb4d2c6381591bd7`.
+
+Current documented content is 66 numbered campaign cases, a local evidence archive/carryover system, seven date-rotating Daily Bulletin mysteries and a three-specialist Bureau team. Cases 001–006 and 041–066 have full browser walkthroughs. Cases 007–040 have navigation/save smoke coverage only; they are not individually verified full-playable investigations.
+
+The Android APK is a successful CI-built standalone test package, not proof of physical-device behavior. Physical installation, complete Case 001 playthrough, cold-restart recovery, landscape touch checks and TalkBack remain outstanding. The 1,000+ case target, production backend/cloud sync, automatic push notifications, production signing/Play Store publishing and monetization remain future work. Monetization remains deferred pending explicit approval.
+
+## Next work
+
+1. Install and complete Case 001 using an APK built from revision `25144722`, recording device model, Android version and result in `CASEZERO_ANDROID_DEVICE_TEST.md`.
+2. Fix only reproducible phone issues with small source-and-test commits.
+3. Expand full investigation walkthroughs for Cases 007–040.
+4. Continue connected-case quality, Missing Detective, HQ/team progression and Daily Bulletin after the tutorial's device release gate.
+5. Keep the existing project, lockfile and standard public-repository GitHub Actions workflow. No Replit Agent allowance, paid EAS build, paid API, paid hosting or monetization was used for this audit.
