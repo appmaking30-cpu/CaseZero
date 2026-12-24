@@ -893,3 +893,34 @@ test('Case 001 witness questions have unique keys and complete player-facing tex
     }
   }
 });
+
+test('Case 001 resume routing rejects duplicate or unknown timeline events', () => {
+  const state = {
+    caseCompleted: true,
+    cluesFound: CASE_001.clues.map((clue) => clue.id),
+    askedQuestions: CASE_001.witnesses.map(
+      (witness) => `${witness.id}:${witness.questions[0].id}`,
+    ),
+    timelineSolved: true,
+    selectedSuspect: CASE_001.correctSuspect,
+    selectedMotive: CASE_001.correctMotive,
+  };
+
+  assert.equal(
+    getCase001ResumePhase({
+      ...state,
+      timelineOrder: ['key', 'cart', 'cart', 'receipt'],
+    }),
+    'timeline',
+    'A duplicated event must not route the player into deduction or review',
+  );
+
+  assert.equal(
+    getCase001ResumePhase({
+      ...state,
+      timelineOrder: ['key', 'cart', 'receipt', 'unknown-event'],
+    }),
+    'timeline',
+    'An unknown event must not route the player into deduction or review',
+  );
+});
