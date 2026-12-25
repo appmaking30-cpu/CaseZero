@@ -924,3 +924,34 @@ test('Case 001 resume routing rejects duplicate or unknown timeline events', () 
     'An unknown event must not route the player into deduction or review',
   );
 });
+
+test('Case 001 resume routing rejects incomplete and overlong timeline sequences', () => {
+  const state = {
+    caseCompleted: true,
+    cluesFound: CASE_001.clues.map((clue) => clue.id),
+    askedQuestions: CASE_001.witnesses.map(
+      (witness) => `${witness.id}:${witness.questions[0].id}`,
+    ),
+    timelineSolved: true,
+    selectedSuspect: CASE_001.correctSuspect,
+    selectedMotive: CASE_001.correctMotive,
+  };
+
+  assert.equal(
+    getCase001ResumePhase({
+      ...state,
+      timelineOrder: ['key', 'cart', 'receipt'],
+    }),
+    'timeline',
+    'A timeline missing an event must not route the player into deduction or review',
+  );
+
+  assert.equal(
+    getCase001ResumePhase({
+      ...state,
+      timelineOrder: ['key', 'cart', 'receipt', 'unknown-event', 'extra-event'],
+    }),
+    'timeline',
+    'A timeline with extra entries must not route the player into deduction or review',
+  );
+});
